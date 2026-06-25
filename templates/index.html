@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Control Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-road"></i>
+            </div>
+
+            <div>
+                <h2>KHANH DU</h2>
+                <p>Traffic Control Hub</p>
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a class="active" href="#">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-video"></i>
+                Live View
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-car"></i>
+                Detections
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-pie"></i>
+                Analytics
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <h1>TRAFFIC MONITORING</h1>
+
+            <div class="user-info">
+
+                <span>Dev IoT</span>
+
+                <img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo">
+
+            </div>
+
+        </header>
+
+        <!-- Camera -->
+        <section class="hero">
+
+            <div class="camera-container">
+
+                <img id="camera-stream" src="{{ url_for('video_feed') }}" alt="Camera Stream">
+
+            </div>
+
+        </section>
+
+        <!-- Detection Cards -->
+        <section class="detections">
+
+            <div class="section-header">
+
+                <h2>Recent Detections</h2>
+
+            </div>
+
+            <div class="cards" id="cards-container">
+
+                <!-- JS sẽ tự sinh card tại đây -->
+
+                <div class="empty-card">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    <p>Đang chờ dữ liệu phát hiện...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Floating Button -->
+    <button class="fab">
+        <i class="fa-solid fa-camera"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+
+</body>
+
+</html>

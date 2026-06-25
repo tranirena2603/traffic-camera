@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Kinetic Logic | Traffic Control Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        body {
+            background-color: #131315;
+            color: #e4e2e4;
+            overflow: hidden;
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .status-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .5;
+                transform: scale(1.2);
+            }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #45464d;
+            border-radius: 10px;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#45464d",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c6c6cd",
+                        "primary-container": "#0f172a",
+                        "on-tertiary-fixed-variant": "#005321",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-dim": "#131315",
+                        "secondary-container": "#00a6e0",
+                        "on-background": "#e4e2e4",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-tertiary": "#003915",
+                        "on-secondary-fixed": "#001e2c",
+                        "inverse-on-surface": "#303032",
+                        "secondary": "#7bd0ff",
+                        "surface-container-low": "#1b1b1d",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-container": "#1f1f21",
+                        "on-primary": "#283044",
+                        "on-secondary-container": "#00374d",
+                        "on-tertiary-fixed": "#002109",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#353436",
+                        "inverse-surface": "#e4e2e4",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "on-primary-container": "#798098",
+                        "surface-tint": "#bec6e0",
+                        "outline": "#909097",
+                        "tertiary-fixed": "#6bff8f",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#00354a",
+                        "background": "#131315",
+                        "surface-bright": "#39393b",
+                        "tertiary-container": "#001d07",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#c4e7ff",
+                        "inverse-primary": "#565e74",
+                        "on-surface": "#e4e2e4",
+                        "tertiary-fixed-dim": "#4ae176",
+                        "surface-variant": "#353436",
+                        "primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "surface": "#131315",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary": "#4ae176",
+                        "on-tertiary-container": "#009542",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "gutter": "20px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["Geist"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "data-mono": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="font-body-md text-body-md h-screen flex">
+    <!-- SideNavBar (Authority: Shared Components JSON) -->
+    <aside
+        class="hidden md:flex flex-col h-full py-lg bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant w-64 z-40">
+        <div class="px-md mb-xl">
+            <div class="flex items-center gap-sm">
+                <div class="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-on-secondary"
+                        style="font-variation-settings: &quot;FILL&quot; 1;">dynamic_form</span>
+                </div>
+                <div>
+                    <h1 class="font-headline-md text-headline-md font-bold text-secondary">Kinetic Logic</h1>
+                    <p class="font-label-md text-label-md text-on-surface-variant">Traffic Control Hub</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-sm space-y-xs">
+            <!-- Active: Dashboard -->
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary bg-secondary-container/10 border-r-4 border-secondary font-bold transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-md text-label-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">videocam</span>
+                <span class="font-label-md text-label-md">Live View</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="font-label-md text-label-md">Detections</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">query_stats</span>
+                <span class="font-label-md text-label-md">Analytics</span>
+            </a>
+        </nav>
+        <div class="mt-auto px-sm space-y-xs">
+            <button
+                class="w-full mb-md py-sm px-md bg-secondary text-on-secondary font-bold rounded-lg flex items-center justify-center gap-sm hover:brightness-110 active:scale-95 transition-all">
+                <span class="material-symbols-outlined">add</span>
+                <span class="">Add Camera</span>
+            </button>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-label-md text-label-md">Settings</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">help</span>
+                <span class="font-label-md text-label-md">Support</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col relative h-full overflow-hidden">
+        <!-- TopAppBar (Authority: Shared Components JSON) -->
+        <header
+            class="flex justify-between items-center px-lg py-sm w-full bg-surface/80 backdrop-blur-md dark:bg-surface/80 border-b border-outline-variant z-50">
+            <div class="flex items-center gap-md">
+                <span class="font-headline-md text-headline-md font-bold text-secondary tracking-tight">Kinetic
+                    Logic</span>
+
+            </div>
+            <div class="flex items-center gap-md">
+                <div class="flex items-center gap-sm">
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-high transition-colors duration-200">
+                        <span class="material-symbols-outlined">sensors</span>
+                    </button>
+                    <div class="relative">
+                        <button
+                            class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-high transition-colors duration-200">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+                        </button>
+                    </div>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-high transition-colors duration-200">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </button>
+                </div>
+                <div class="h-8 w-px bg-outline-variant mx-xs"></div>
+                <div class="flex items-center gap-sm">
+                    <div class="text-right hidden sm:block">
+                        <p class="font-label-md text-label-md font-bold text-on-surface">Ops Lead 01</p>
+                        <p class="text-[10px] uppercase tracking-widest text-secondary">System Admin</p>
+                    </div>
+                    <img class="w-10 h-10 rounded-full border-2 border-secondary object-cover"
+                        data-alt="Professional headshot of a technical system administrator in a high-tech control room setting, wearing a sleek navy headset. The lighting is moody and cinematic with blue and cyan glows from surrounding monitors, reflecting the high-stakes cyber dashboard aesthetic. The shot is a sharp, clean profile with a shallow depth of field."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBStqxs7LDEIfGxhh3mGkqglnHIPbS_lRIxC_fD4HlBd1PRr1hepyCaXfsIK2FDeeH7hzUEtot01TbkdXejXJx1SDC5UUzoORPiycSG3sL1zmAKpvX6b372Xm1Gngkggtc4or7ha33d8h0_-wYD8qYmCfEB7fhSiVQ3zJJ25pWEDrRES2qEArrmo5WiT5XaucCr_pBQg8rep8cBMG1pK4FuHpYwfgc8whP31XGtB6UQuNp-IZO4hRoJEdtALeRW2QLR9aKJoEGaDW0">
+                </div>
+            </div>
+        </header>
+        <!-- Dynamic Content Canvas -->
+        <div class="flex-1 relative overflow-y-auto">
+            <div id="central-map-container"
+                class="w-full h-[400px] bg-surface-container-low/30 relative overflow-hidden border-b border-outline-variant">
+                <div class="absolute inset-0 bg-black">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQyUmbJxlDlwoubqDk6CJ0pkR6x7uu03fjaoTANogLot-CDsVtGJoDngTurlpAGMPKm8hn7MMWDEV_t38gRR-AUPQbgfX6jnw1Kzp_Ulu8DIiC1eIUsxl8flsF5CzqaJ0UTnjrtLI9r0aVln9UnE9eeSQ6HlocQyJimb_bLz1bxDuSkOTuI7Ui9Q3rcFI7zR4x5WcR0CdwGAKO8gzNwMYZIQKlKNt98Qf78L2dEg84VsH-ccVjYcucgcGblT5syeHWeh2DtoMDDA"
+                        class="w-full h-full object-cover opacity-60" alt="Live traffic feed">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                </div>
+                <div class="absolute top-lg left-lg flex flex-col gap-sm">
+                    <div class="glass-panel bg-surface-container/80 p-md rounded-xl border border-outline-variant">
+                        <div class="flex items-center gap-sm mb-xs">
+                            <span class="w-2 h-2 bg-error rounded-full status-pulse"></span>
+                            <p class="text-error font-bold text-xs tracking-widest uppercase">LIVE</p>
+                        </div>
+                        <h2 class="text-on-surface font-bold text-sm">STATION 01 - NORTH JUNCTION</h2>
+                        <p class="text-on-surface-variant text-[10px] uppercase tracking-widest mt-xs">4K UHD | 60 FPS
+                        </p>
+                    </div>
+                </div>
+                <div class="absolute bottom-lg right-lg flex gap-sm">
+                    <div
+                        class="glass-panel bg-surface-container/80 px-sm py-xs rounded border border-outline-variant flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-secondary text-sm">videocam</span>
+                        <span class="text-[10px] text-on-surface-variant font-bold">REC</span>
+                    </div>
+                    <div
+                        class="glass-panel bg-surface-container/80 px-sm py-xs rounded border border-outline-variant flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-secondary text-sm">visibility</span>
+                        <span class="text-[10px] text-on-surface-variant font-bold">1.2k</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Central Map Container -->
+
+            <!-- Dashboard Overlays: Sidebar Metrics -->
+
+            <!-- Bottom Carousel: Recent Detections -->
+            <div class="left-0 right-0 p-lg pointer-events-none">
+                <div class="max-w-7xl mx-auto pointer-events-auto">
+                    <div class="flex items-center justify-between mb-sm">
+                        <h3 class="font-label-md text-label-md font-bold text-on-surface flex items-center gap-sm">
+                            <span class="material-symbols-outlined text-secondary">camera_alt</span>
+                            RECENT DETECTIONS
+                        </h3>
+                        <button class="text-secondary font-label-md flex items-center gap-xs hover:underline">
+                            View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="flex gap-md overflow-x-auto custom-scrollbar pb-sm">
+                        <!-- Carousel Item 1 -->
+                        <div class="flex-shrink-0 w-64 glass-panel bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group"
+                            style="border-color: rgb(69, 70, 77);">
+                            <div class="relative h-32">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="Close-up shot of a sleek modern white SUV moving through an urban intersection at night. The vehicle's license plate is clearly illuminated by streetlights, with high-contrast sharp details. The surrounding environment is dark, with cinematic bokeh of city lights in the background, adhering to the tech-focused monitoring aesthetic."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQyUmbJxlDlwoubqDk6CJ0pkR6x7uu03fjaoTANogLot-CDsVtGJoDngTurlpAGMPKm8hn7MMWDEV_t38gRR-AUPQbgfX6jnw1Kzp_Ulu8DIiC1eIUsxl8flsF5CzqaJ0UTnjrtLI9r0aVln9UnE9eeSQ6HlocQyJimb_bLz1bxDuSkOTuI7Ui9Q3rcFI7zR4x5WcR0CdwGAKO8gzNwMYZIQKlKNt98Qf78L2dEg84VsH-ccVjYcucgcGblT5syeHWeh2DtoMDDA">
+                                <div
+                                    class="absolute top-sm left-sm bg-surface-container-highest/80 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-secondary border border-secondary/30">
+                                    SUV-4922
+                                </div>
+                                <div
+                                    class="absolute bottom-sm right-sm bg-tertiary/20 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-tertiary border border-tertiary/30">
+                                    PLATE: K-231-X
+                                </div>
+                            </div>
+                            <div class="p-sm flex justify-between items-center bg-surface-container">
+                                <div>
+                                    <p class="text-[11px] text-on-surface font-bold">Cam North-342</p>
+                                    <p class="text-[10px] text-on-surface-variant">12:04:15 PM</p>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary text-base">visibility</span>
+                            </div>
+                        </div>
+                        <!-- Carousel Item 2 -->
+                        <div class="flex-shrink-0 w-64 glass-panel bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group"
+                            style="border-color: rgb(69, 70, 77);">
+                            <div class="relative h-32">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="A detailed digital capture of a black electric sedan captured by a high-resolution traffic camera during twilight. The image shows vibrant brake lights and sharp definition of the vehicle's body lines. The license plate is clearly legible under artificial lighting. The mood is high-tech and systematic, with a cool blue color palette."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4PjCqPVTHK2uZVM_p881Ce3WtTNI-8d3t8DpYqnTmizrW0H59ATy2GFiJjzXXPYXWdPXrJMxGwXNnAH9dcHTbqrB5zzw_9azjKDiFJvbfo6AhAaW33QIvfoFrZCP2N5zBayXW6RY04Z_NczHKNNkkEpH275mAuo1BYHBw9BPk5DBcTk3z8ApsAZyuOHeUpgGrlzgrFB2__s4xAd-QcSTCOAGxTdTgss56Blic7oGwSY3Ucg4j_tLR_rwxdpEz-OaM72Z47MaaldU">
+                                <div
+                                    class="absolute top-sm left-sm bg-surface-container-highest/80 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-secondary border border-secondary/30">
+                                    SEDAN-012
+                                </div>
+                                <div
+                                    class="absolute bottom-sm right-sm bg-tertiary/20 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-tertiary border border-tertiary/30">
+                                    PLATE: J-998-A
+                                </div>
+                            </div>
+                            <div class="p-sm flex justify-between items-center bg-surface-container">
+                                <div>
+                                    <p class="text-[11px] text-on-surface font-bold">Cam East-119</p>
+                                    <p class="text-[10px] text-on-surface-variant">12:05:02 PM</p>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary text-base">visibility</span>
+                            </div>
+                        </div>
+                        <!-- Carousel Item 3 -->
+                        <div class="flex-shrink-0 w-64 glass-panel bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group border-error-container/50"
+                            style="border-color: rgb(69, 70, 77);">
+                            <div class="relative h-32">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="Candid traffic surveillance shot of a red heavy-duty truck at a major highway crossing. The lighting is bright and industrial, highlighting the texture of the asphalt and the vehicle's metallic surfaces. Data overlays in the corners show speed and classification. The overall tone is professional, technical, and surveillance-oriented."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1NK8J8NsRw9rJJv5eXfTvjfbBTZsQtJa_9orRn5FADnRuMJnjQyh4YIcc5fisbQBTnEQ5Emrny30f5VIWy3fNngGMnRjpAEyeySIOpSwNtLiQJoTSeXzwRDMYzuGNmDdQJhCuGZ6I71EDhOxy0AvtoRxU9hdjMHnhfou4-kleIkdMErV_AIw4CKHEtCIhrWdGg5dQc3yPfilmx29d1NN1O_o8utztxFcPUahhRyfhhzcqNi40H7daAZzMz6shZYqdUAHSFcieJhU">
+                                <div
+                                    class="absolute top-sm left-sm bg-error-container/80 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-on-error-container border border-error/30">
+                                    TRUCK-881
+                                </div>
+                                <div
+                                    class="absolute bottom-sm right-sm bg-error/20 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-error border border-error/30">
+                                    PLATE: L-100-M
+                                </div>
+                            </div>
+                            <div class="p-sm flex justify-between items-center bg-surface-container">
+                                <div>
+                                    <p class="text-[11px] text-on-surface font-bold">Cam West-008</p>
+                                    <p class="text-[10px] text-error font-bold">ILLEGAL TURN</p>
+                                </div>
+                                <span class="material-symbols-outlined text-error text-base">report</span>
+                            </div>
+                        </div>
+                        <!-- Carousel Item 4 -->
+                        <div class="flex-shrink-0 w-64 glass-panel bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group"
+                            style="border-color: rgb(69, 70, 77);">
+                            <div class="relative h-32">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="Urban street scene at night showing a blue motorcycle weaving through slow-moving traffic. The capture is sharp and clear, with high-tech data identification boxes surrounding the rider. The background is a mix of deep blues and vibrant streetlamp glows, creating a professional monitoring dashboard visual style."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwVDvV_Ur8N5qG2gitGlj3Fw8HFg22DjYYbHVVWXEbZZvpUiucWpgjkpEPSeGATLcE_m-pyfatrMNsR20aMSeVgkiZXGfD3-RO4yx17v8FmJUnlqSa5qAstLUAC1zJGvIQtsfUcrS7nV9KYfZiJXDuXTlV0XFw9fQdqFv--8O_X94XsAXY6iVlBCf1QwSD-4v0mvXU7hig5nc2kL4KEZ-qoYpsM7MPZqiy8jkz6hJtMDwvb0KeXgIb0O6Ri1dkswZKNC8mDfrAeoI">
+                                <div
+                                    class="absolute top-sm left-sm bg-surface-container-highest/80 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-secondary border border-secondary/30">
+                                    BIKE-55
+                                </div>
+                                <div
+                                    class="absolute bottom-sm right-sm bg-tertiary/20 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-tertiary border border-tertiary/30">
+                                    PLATE: Z-44-Q
+                                </div>
+                            </div>
+                            <div class="p-sm flex justify-between items-center bg-surface-container">
+                                <div>
+                                    <p class="text-[11px] text-on-surface font-bold">Cam South-002</p>
+                                    <p class="text-[10px] text-on-surface-variant">12:06:44 PM</p>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary text-base">visibility</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="left-0 right-0 p-lg pt-0 pointer-events-none">
+                <div class="max-w-7xl mx-auto pointer-events-auto">
+                    <div class="flex items-center justify-between mb-sm">
+                        <h3 class="font-label-md text-label-md font-bold text-on-surface flex items-center gap-sm">
+                            <span class="material-symbols-outlined text-secondary">high_res</span>
+                            HIGH-FIDELITY CAPTURES
+                        </h3>
+                        <button class="text-secondary font-label-md flex items-center gap-xs hover:underline">
+                            Export Batch <span class="material-symbols-outlined text-sm">download</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                        <!-- Capture Card 1 -->
+                        <div
+                            class="glass-panel bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row">
+                            <div class="relative w-full md:w-1/2 h-48 md:h-auto">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQyUmbJxlDlwoubqDk6CJ0pkR6x7uu03fjaoTANogLot-CDsVtGJoDngTurlpAGMPKm8hn7MMWDEV_t38gRR-AUPQbgfX6jnw1Kzp_Ulu8DIiC1eIUsxl8flsF5CzqaJ0UTnjrtLI9r0aVln9UnE9eeSQ6HlocQyJimb_bLz1bxDuSkOTuI7Ui9Q3rcFI7zR4x5WcR0CdwGAKO8gzNwMYZIQKlKNt98Qf78L2dEg84VsH-ccVjYcucgcGblT5syeHWeh2DtoMDDA"
+                                    class="w-full h-full object-cover" alt="Vehicle Capture">
+                                <div
+                                    class="absolute top-sm left-sm bg-tertiary/20 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-tertiary border border-tertiary/30">
+                                    98.2% CONF
+                                </div>
+                            </div>
+                            <div class="p-md flex-1 flex flex-col justify-between bg-surface-container">
+                                <div>
+                                    <div class="flex items-center justify-between mb-sm">
+                                        <span class="text-secondary font-bold tracking-widest text-xs uppercase">PLATE:
+                                            K-231-X</span>
+                                        <div
+                                            class="w-14 h-6 bg-black/40 rounded border border-outline-variant flex items-center justify-center overflow-hidden">
+                                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQyUmbJxlDlwoubqDk6CJ0pkR6x7uu03fjaoTANogLot-CDsVtGJoDngTurlpAGMPKm8hn7MMWDEV_t38gRR-AUPQbgfX6jnw1Kzp_Ulu8DIiC1eIUsxl8flsF5CzqaJ0UTnjrtLI9r0aVln9UnE9eeSQ6HlocQyJimb_bLz1bxDuSkOTuI7Ui9Q3rcFI7zR4x5WcR0CdwGAKO8gzNwMYZIQKlKNt98Qf78L2dEg84VsH-ccVjYcucgcGblT5syeHWeh2DtoMDDA"
+                                                class="h-full object-contain brightness-125 contrast-125"
+                                                alt="Plate Crop">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-xs">
+                                        <div class="flex justify-between text-[11px]">
+                                            <span class="text-on-surface-variant">Location</span>
+                                            <span class="text-on-surface font-bold">Station 01 - North</span>
+                                        </div>
+                                        <div class="flex justify-between text-[11px]">
+                                            <span class="text-on-surface-variant">Timestamp</span>
+                                            <span class="text-on-surface">12:04:15.882</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button
+                                    class="mt-md w-full py-xs border border-secondary/30 text-secondary text-[10px] font-bold rounded hover:bg-secondary/10 transition-colors uppercase tracking-widest">
+                                    View Full Analysis
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Capture Card 2 -->
+                        <div
+                            class="glass-panel bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row">
+                            <div class="relative w-full md:w-1/2 h-48 md:h-auto">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4PjCqPVTHK2uZVM_p881Ce3WtTNI-8d3t8DpYqnTmizrW0H59ATy2GFiJjzXXPYXWdPXrJMxGwXNnAH9dcHTbqrB5zzw_9azjKDiFJvbfo6AhAaW33QIvfoFrZCP2N5zBayXW6RY04Z_NczHKNNkkEpH275mAuo1BYHBw9BPk5DBcTk3z8ApsAZyuOHeUpgGrlzgrFB2__s4xAd-QcSTCOAGxTdTgss56Blic7oGwSY3Ucg4j_tLR_rwxdpEz-OaM72Z47MaaldU"
+                                    class="w-full h-full object-cover" alt="Vehicle Capture">
+                                <div
+                                    class="absolute top-sm left-sm bg-tertiary/20 backdrop-blur px-sm py-xs rounded text-[10px] font-bold text-tertiary border border-tertiary/30">
+                                    99.1% CONF
+                                </div>
+                            </div>
+                            <div class="p-md flex-1 flex flex-col justify-between bg-surface-container">
+                                <div>
+                                    <div class="flex items-center justify-between mb-sm">
+                                        <span class="text-secondary font-bold tracking-widest text-xs uppercase">PLATE:
+                                            J-998-A</span>
+                                        <div
+                                            class="w-14 h-6 bg-black/40 rounded border border-outline-variant flex items-center justify-center overflow-hidden">
+                                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4PjCqPVTHK2uZVM_p881Ce3WtTNI-8d3t8DpYqnTmizrW0H59ATy2GFiJjzXXPYXWdPXrJMxGwXNnAH9dcHTbqrB5zzw_9azjKDiFJvbfo6AhAaW33QIvfoFrZCP2N5zBayXW6RY04Z_NczHKNNkkEpH275mAuo1BYHBw9BPk5DBcTk3z8ApsAZyuOHeUpgGrlzgrFB2__s4xAd-QcSTCOAGxTdTgss56Blic7oGwSY3Ucg4j_tLR_rwxdpEz-OaM72Z47MaaldU"
+                                                class="h-full object-contain brightness-125 contrast-125"
+                                                alt="Plate Crop">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-xs">
+                                        <div class="flex justify-between text-[11px]">
+                                            <span class="text-on-surface-variant">Location</span>
+                                            <span class="text-on-surface font-bold">Station 01 - North</span>
+                                        </div>
+                                        <div class="flex justify-between text-[11px]">
+                                            <span class="text-on-surface-variant">Timestamp</span>
+                                            <span class="text-on-surface">12:05:02.114</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button
+                                    class="mt-md w-full py-xs border border-secondary/30 text-secondary text-[10px] font-bold rounded hover:bg-secondary/10 transition-colors uppercase tracking-widest">
+                                    View Full Analysis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Floating Action Button (Mandatory Suppression on Dash/Details Check) -->
+    <!-- FAB is permitted on Dashboard -->
+    <button
+        class="fixed bottom-lg right-lg w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all z-50">
+        <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">add_a_photo</span>
+    </button>
+    <script>
+        // Micro-interactions for the "High-tech" feel
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mouseenter', () => {
+                panel.style.borderColor = '#7bd0ff';
+            });
+            panel.addEventListener('mouseleave', () => {
+                panel.style.borderColor = '#45464d';
+            });
+        });
+
+        // Simulate real-time data updates
+        setInterval(() => {
+            const countEl = document.querySelector('.font-data-mono');
+            if (countEl) {
+                let current = parseInt(countEl.innerText.replace(',', ''));
+                current += Math.floor(Math.random() * 5);
+                countEl.innerText = current.toLocaleString();
+            }
+        }, 3000);
+    </script>
+
+
+</body>
+
+</html>

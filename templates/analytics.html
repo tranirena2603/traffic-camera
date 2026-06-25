@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kinetic Logic | Analytics &amp; Reports</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(31, 31, 33, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #45464d;
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 15px rgba(123, 208, 255, 0.1);
+        }
+
+        @keyframes pulse-slow {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #131315;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #45464d;
+            border-radius: 10px;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#45464d",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c6c6cd",
+                        "primary-container": "#0f172a",
+                        "on-tertiary-fixed-variant": "#005321",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-dim": "#131315",
+                        "secondary-container": "#00a6e0",
+                        "on-background": "#e4e2e4",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-tertiary": "#003915",
+                        "on-secondary-fixed": "#001e2c",
+                        "inverse-on-surface": "#303032",
+                        "secondary": "#7bd0ff",
+                        "surface-container-low": "#1b1b1d",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-container": "#1f1f21",
+                        "on-primary": "#283044",
+                        "on-secondary-container": "#00374d",
+                        "on-tertiary-fixed": "#002109",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#353436",
+                        "inverse-surface": "#e4e2e4",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "on-primary-container": "#798098",
+                        "surface-tint": "#bec6e0",
+                        "outline": "#909097",
+                        "tertiary-fixed": "#6bff8f",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#00354a",
+                        "background": "#131315",
+                        "surface-bright": "#39393b",
+                        "tertiary-container": "#001d07",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#c4e7ff",
+                        "inverse-primary": "#565e74",
+                        "on-surface": "#e4e2e4",
+                        "tertiary-fixed-dim": "#4ae176",
+                        "surface-variant": "#353436",
+                        "primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "surface": "#131315",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary": "#4ae176",
+                        "on-tertiary-container": "#009542",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "gutter": "20px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["Geist"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "data-mono": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden">
+    <!-- SideNavBar -->
+    <aside class="hidden md:flex flex-col h-full w-64 bg-surface-container-low border-r border-outline-variant py-lg">
+        <div class="px-md mb-xl">
+            <h1 class="font-headline-md text-headline-md font-bold text-secondary">Kinetic Logic</h1>
+            <p class="font-label-md text-label-md text-on-surface-variant">Traffic Control Hub</p>
+        </div>
+        <nav class="flex-1 flex flex-col gap-xs px-sm">
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">videocam</span>
+                <span class="font-label-md">Live View</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="font-label-md">Detections</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary bg-secondary-container/10 border-r-4 border-secondary font-bold transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">query_stats</span>
+                <span class="font-label-md">Analytics</span>
+            </a>
+        </nav>
+        <div class="px-sm mt-auto flex flex-col gap-xs border-t border-outline-variant pt-lg">
+            <button
+                class="mb-md mx-md bg-secondary-container text-on-secondary-container py-sm rounded-xl font-label-md font-bold hover:brightness-110 transition-all flex items-center justify-center gap-sm">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                Add Camera
+            </button>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-label-md">Settings</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">help</span>
+                <span class="font-label-md">Support</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Canvas -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- TopAppBar -->
+        <header
+            class="flex justify-between items-center px-lg py-sm w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant z-50">
+            <div class="flex items-center gap-md">
+                <h2 class="font-headline-md text-headline-md font-bold text-secondary tracking-tight">Analytics &amp;
+                    Reports</h2>
+                <div
+                    class="hidden md:flex items-center gap-xs px-sm py-xs bg-surface-container rounded-full border border-outline-variant">
+                    <span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                    <span class="font-data-mono text-xs text-on-surface-variant">LIVE DATA SYNC</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-md">
+                <div
+                    class="hidden lg:flex items-center gap-sm px-md py-xs bg-surface-container-low border border-outline-variant rounded-lg">
+                    <span class="material-symbols-outlined text-secondary text-sm">calendar_today</span>
+                    <span class="font-data-mono text-sm">Oct 24, 2023 - Last 24h</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <button
+                        class="p-sm rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined">sensors</span>
+                    </button>
+                    <button
+                        class="p-sm rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button
+                        class="p-sm rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </button>
+                    <div
+                        class="w-10 h-10 rounded-full border-2 border-secondary overflow-hidden ml-sm cursor-pointer hover:scale-105 transition-transform">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A professional operator profile picture, focused on the face, with high-tech background lighting in shades of deep navy and cyber blue. The portrait is crisp, modern, and conveys technical expertise."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRyzGI14vr-GHxHFRXZ9WR9mrPp6ExWTcrOsxlmVh3DAaO3TGX59yNLCuaRwwO75uXdh4VxX4yec7FTn7LuNaat4_-S1Jy8VUHJBLD2ef5wdBWpVHnHqwNIXjMSsXceBR3IEKrPcUnQ7wXk1oCs6Nyxh14z8cgfoBpH-e0rXY7zMyUHpXw4HH3SDlLdbQYVDv98mEpJcHsFVCFQYHve8-CbqpYLmYUFmsb_p_OHqi18iP1MlFuCgh_z3BxgSSA-mM3KR4yAo2MRx0" />
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto p-lg bg-surface-container-lowest">
+            <!-- Quick Export & Filter Action -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md mb-lg">
+                <div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Traffic Performance Overview</h3>
+                    <p class="text-on-surface-variant font-body-md">Comprehensive analysis of vehicle distribution and
+                        flow density.</p>
+                </div>
+                <div class="flex gap-sm">
+                    <button
+                        class="flex items-center gap-sm px-md py-sm bg-surface-container border border-outline-variant rounded-lg font-label-md text-on-surface hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">filter_list</span>
+                        Filters
+                    </button>
+                    <div class="relative group">
+                        <button
+                            class="flex items-center gap-sm px-md py-sm bg-secondary text-on-secondary rounded-lg font-label-md font-bold hover:brightness-110 transition-all shadow-lg glow-blue">
+                            <span class="material-symbols-outlined text-[20px]">download</span>
+                            Export Report
+                            <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                        </button>
+                        <!-- Simple Dropdown Hover Effect Simulated -->
+                        <div
+                            class="absolute right-0 top-full mt-xs w-48 bg-surface-container-high border border-outline-variant rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity z-10 p-xs shadow-2xl">
+                            <button
+                                class="w-full text-left px-md py-sm hover:bg-surface-container-highest rounded-md font-label-md flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-sm">picture_as_pdf</span> PDF Summary
+                            </button>
+                            <button
+                                class="w-full text-left px-md py-sm hover:bg-surface-container-highest rounded-md font-label-md flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-sm">csv</span> CSV Raw Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bento Grid Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-lg">
+                <div class="glass-card p-md rounded-xl flex flex-col gap-xs">
+                    <span class="text-on-surface-variant font-label-md">Total Volume (24h)</span>
+                    <div class="flex items-baseline gap-sm">
+                        <span class="font-display-lg text-headline-lg text-secondary">42,892</span>
+                        <span class="font-data-mono text-tertiary text-xs flex items-center">
+                            <span class="material-symbols-outlined text-xs">trending_up</span> 12%
+                        </span>
+                    </div>
+                    <div class="w-full h-1 bg-surface-container-highest rounded-full mt-sm overflow-hidden">
+                        <div class="h-full bg-secondary w-3/4"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-md rounded-xl flex flex-col gap-xs">
+                    <span class="text-on-surface-variant font-label-md">Avg. Velocity</span>
+                    <div class="flex items-baseline gap-sm">
+                        <span class="font-display-lg text-headline-lg text-on-surface">54.2</span>
+                        <span class="font-label-md text-on-surface-variant">km/h</span>
+                    </div>
+                    <span class="font-data-mono text-error text-xs flex items-center">
+                        <span class="material-symbols-outlined text-xs">trending_down</span> 4.1% vs avg
+                    </span>
+                </div>
+                <div class="glass-card p-md rounded-xl flex flex-col gap-xs">
+                    <span class="text-on-surface-variant font-label-md">Congestion Incidents</span>
+                    <div class="flex items-baseline gap-sm">
+                        <span class="font-display-lg text-headline-lg text-on-surface">14</span>
+                    </div>
+                    <div class="flex gap-xs mt-sm">
+                        <span
+                            class="px-xs py-[2px] bg-error-container/20 border border-error/30 text-error text-[10px] rounded uppercase font-bold">8
+                            High</span>
+                        <span
+                            class="px-xs py-[2px] bg-secondary-container/20 border border-secondary/30 text-secondary text-[10px] rounded uppercase font-bold">6
+                            Med</span>
+                    </div>
+                </div>
+                <div class="glass-card p-md rounded-xl flex flex-col gap-xs">
+                    <span class="text-on-surface-variant font-label-md">Detection Confidence</span>
+                    <div class="flex items-baseline gap-sm">
+                        <span class="font-display-lg text-headline-lg text-tertiary">99.4%</span>
+                    </div>
+                    <span class="text-on-surface-variant font-data-mono text-xs italic">Edge AI Inference Engine</span>
+                </div>
+            </div>
+            <!-- Primary Charts Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-lg">
+                <!-- Main Line Chart: Traffic Volume Trends -->
+                <div class="lg:col-span-8 glass-card rounded-xl flex flex-col overflow-hidden">
+                    <div
+                        class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container/30">
+                        <h4 class="font-label-md font-bold text-on-surface">Traffic Volume Trends (Hourly)</h4>
+                        <div class="flex gap-md">
+                            <div class="flex items-center gap-xs">
+                                <span class="w-3 h-3 rounded-full bg-secondary"></span>
+                                <span class="text-xs font-label-md">Total Vehicles</span>
+                            </div>
+                            <div class="flex items-center gap-xs">
+                                <span class="w-3 h-3 rounded-full bg-tertiary"></span>
+                                <span class="text-xs font-label-md">Pedestrians</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 p-lg relative min-h-[300px]">
+                        <!-- Placeholder for Data Viz: Simulated Graph with SVG -->
+                        <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 240">
+                            <!-- Grid Lines -->
+                            <line stroke="#334155" stroke-dasharray="4" x1="0" x2="800" y1="40" y2="40"></line>
+                            <line stroke="#334155" stroke-dasharray="4" x1="0" x2="800" y1="80" y2="80"></line>
+                            <line stroke="#334155" stroke-dasharray="4" x1="0" x2="800" y1="120" y2="120"></line>
+                            <line stroke="#334155" stroke-dasharray="4" x1="0" x2="800" y1="160" y2="160"></line>
+                            <line stroke="#334155" stroke-dasharray="4" x1="0" x2="800" y1="200" y2="200"></line>
+                            <!-- Area Fill -->
+                            <path
+                                d="M0,240 L0,180 C100,160 150,220 200,140 C250,100 300,40 400,60 C500,80 600,180 700,150 L800,140 L800,240 Z"
+                                fill="url(#blueGradient)" opacity="0.1"></path>
+                            <!-- Primary Line -->
+                            <path
+                                d="M0,180 C100,160 150,220 200,140 C250,100 300,40 400,60 C500,80 600,180 700,150 L800,140"
+                                fill="none" stroke="#7bd0ff" stroke-width="3"></path>
+                            <!-- Secondary Line (Pedestrians) -->
+                            <path
+                                d="M0,210 C100,205 150,230 200,200 C250,180 300,150 400,170 C500,190 600,220 700,215 L800,210"
+                                fill="none" stroke="#4ae176" stroke-dasharray="4" stroke-width="2"></path>
+                            <!-- Tooltip Indicator -->
+                            <circle cx="400" cy="60" fill="#7bd0ff" r="5"></circle>
+                            <line stroke="#7bd0ff" stroke-width="1" x1="400" x2="400" y1="60" y2="240"></line>
+                            <defs>
+                                <lineargradient id="blueGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#7bd0ff;stop-opacity:1"></stop>
+                                    <stop offset="100%" style="stop-color:#7bd0ff;stop-opacity:0"></stop>
+                                </lineargradient>
+                            </defs>
+                        </svg>
+                        <!-- Tooltip Overlay -->
+                        <div
+                            class="absolute left-[52%] top-[40px] bg-surface-container-highest border border-secondary p-sm rounded shadow-xl z-20">
+                            <span class="block text-[10px] text-on-surface-variant font-data-mono">14:00 - PEAK
+                                HOUR</span>
+                            <span class="block text-sm font-bold text-secondary">3,421 Vehicles</span>
+                        </div>
+                        <!-- Labels -->
+                        <div class="flex justify-between mt-sm text-[10px] font-data-mono text-on-surface-variant">
+                            <span>00:00</span>
+                            <span>04:00</span>
+                            <span>08:00</span>
+                            <span>12:00</span>
+                            <span>16:00</span>
+                            <span>20:00</span>
+                            <span>23:59</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Side Bar Chart: Vehicle Distribution -->
+                <div class="lg:col-span-4 glass-card rounded-xl flex flex-col">
+                    <div class="p-md border-b border-outline-variant bg-surface-container/30">
+                        <h4 class="font-label-md font-bold text-on-surface">Classification Count</h4>
+                    </div>
+                    <div class="p-lg flex-1 flex flex-col justify-around">
+                        <!-- Car -->
+                        <div class="flex flex-col gap-xs">
+                            <div class="flex justify-between items-end">
+                                <span class="font-label-md text-on-surface">Passenger Cars</span>
+                                <span class="font-data-mono text-sm">31,402</span>
+                            </div>
+                            <div class="w-full h-8 bg-surface-container rounded-sm overflow-hidden flex items-center">
+                                <div class="h-full bg-secondary" style="width: 73.2%"></div>
+                                <span class="ml-sm text-xs font-bold text-secondary">73.2%</span>
+                            </div>
+                        </div>
+                        <!-- Motorcycle -->
+                        <div class="flex flex-col gap-xs">
+                            <div class="flex justify-between items-end">
+                                <span class="font-label-md text-on-surface">Motorcycles</span>
+                                <span class="font-data-mono text-sm">8,211</span>
+                            </div>
+                            <div class="w-full h-8 bg-surface-container rounded-sm overflow-hidden flex items-center">
+                                <div class="h-full bg-tertiary" style="width: 19.1%"></div>
+                                <span class="ml-sm text-xs font-bold text-tertiary">19.1%</span>
+                            </div>
+                        </div>
+                        <!-- Heavy Truck -->
+                        <div class="flex flex-col gap-xs">
+                            <div class="flex justify-between items-end">
+                                <span class="font-label-md text-on-surface">Heavy Trucks</span>
+                                <span class="font-data-mono text-sm">3,279</span>
+                            </div>
+                            <div class="w-full h-8 bg-surface-container rounded-sm overflow-hidden flex items-center">
+                                <div class="h-full bg-secondary-container" style="width: 7.7%"></div>
+                                <span class="ml-sm text-xs font-bold text-secondary-container">7.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Heatmap and Detailed Breakdown -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+                <!-- Density Heatmap -->
+                <div class="lg:col-span-7 glass-card rounded-xl overflow-hidden flex flex-col h-[400px]">
+                    <div
+                        class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container/30">
+                        <h4 class="font-label-md font-bold text-on-surface">Spatial Density Heatmap</h4>
+                        <div
+                            class="flex items-center gap-xs px-sm py-xs bg-surface-container-high rounded text-[10px] font-data-mono">
+                            <span class="w-2 h-2 bg-secondary/20 border border-secondary/30"></span> Low
+                            <span class="w-2 h-2 bg-secondary/60 ml-xs"></span>
+                            <span class="w-2 h-2 bg-error/80 ml-xs"></span> High
+                        </div>
+                    </div>
+                    <div class="relative flex-1 bg-surface-dim">
+                        <!-- Simulated Map with Heatmap Overlay -->
+                        <div class="absolute inset-0 grayscale opacity-40"
+                            data-alt="A detailed satellite view of a major urban intersection with multi-lane roads, pedestrian crossings, and surrounding architecture. The style is technical and clinical, suited for a traffic analysis dashboard."
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQu6V_Zx5qlpoCc_WQIJiLDWSeeCn_VRHRk_GFl7-pGnvxOrBlE-EfB39c_dk45QokK744swcm7iNHRn1NP_jYMu3E9gG6ZRzbB8gkDwMv6HqDGlUpjdZYwRxuIM83g_xOxfz7S6khpQHVv_444Cgi0u5uAp1cykAiYaOqq17aNxAheYFAhvH1QAr8foBGVvwmcT_7XliU67VJENWHmw1wZP1uHRtZqroOdt7rSXTKcpJSPA44DYwkIYMnogBXjUnaWhxcqJJe328')">
+                        </div>
+                        <!-- Heatmap Blobs (Simulated with Radial Gradients) -->
+                        <div
+                            class="absolute top-[20%] left-[30%] w-48 h-48 rounded-full blur-3xl bg-error/30 animate-pulse-slow">
+                        </div>
+                        <div class="absolute top-[40%] left-[50%] w-32 h-32 rounded-full blur-3xl bg-error/50"></div>
+                        <div class="absolute bottom-[20%] left-[10%] w-64 h-64 rounded-full blur-3xl bg-secondary/20">
+                        </div>
+                        <!-- Overlay Labels -->
+                        <div class="absolute top-md left-md flex flex-col gap-xs">
+                            <div
+                                class="px-sm py-xs bg-surface/80 backdrop-blur rounded border border-outline-variant text-[10px] font-bold">
+                                SECTOR A: CRITICAL LOAD
+                            </div>
+                            <div
+                                class="px-sm py-xs bg-surface/80 backdrop-blur rounded border border-outline-variant text-[10px] font-bold">
+                                SECTOR B: NOMINAL
+                            </div>
+                        </div>
+                        <!-- Coordinate Crosshair -->
+                        <div
+                            class="absolute top-1/2 left-1/2 w-8 h-8 -translate-x-1/2 -translate-y-1/2 border border-secondary/50 rounded-full flex items-center justify-center">
+                            <div class="w-1 h-1 bg-secondary rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Recent Alerts & Activity -->
+                <div class="lg:col-span-5 glass-card rounded-xl flex flex-col overflow-hidden">
+                    <div class="p-md border-b border-outline-variant bg-surface-container/30">
+                        <h4 class="font-label-md font-bold text-on-surface">Anomaly Detection Log</h4>
+                    </div>
+                    <div class="flex-1 overflow-y-auto">
+                        <div class="divide-y divide-outline-variant">
+                            <!-- Item 1 -->
+                            <div
+                                class="p-md hover:bg-surface-container-high transition-colors flex gap-md cursor-pointer">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-error-container/20 border border-error/30 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-error">warning</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <h5 class="text-sm font-bold text-on-surface">Congestion Spike</h5>
+                                        <span class="font-data-mono text-[10px] text-on-surface-variant">14:22:04</span>
+                                    </div>
+                                    <p class="text-xs text-on-surface-variant mt-xs leading-relaxed">Intersection 42 -
+                                        Northbound throughput dropped by 65% in 5 minutes.</p>
+                                </div>
+                            </div>
+                            <!-- Item 2 -->
+                            <div
+                                class="p-md hover:bg-surface-container-high transition-colors flex gap-md cursor-pointer">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-secondary-container/20 border border-secondary/30 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-secondary">info</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <h5 class="text-sm font-bold text-on-surface">Pattern Change</h5>
+                                        <span class="font-data-mono text-[10px] text-on-surface-variant">13:45:12</span>
+                                    </div>
+                                    <p class="text-xs text-on-surface-variant mt-xs leading-relaxed">Increased
+                                        pedestrian traffic detected on West Crosswalk (Sector B).</p>
+                                </div>
+                            </div>
+                            <!-- Item 3 -->
+                            <div
+                                class="p-md hover:bg-surface-container-high transition-colors flex gap-md cursor-pointer">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-tertiary/10 border border-tertiary/30 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-tertiary">check_circle</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <h5 class="text-sm font-bold text-on-surface">Flow Stabilized</h5>
+                                        <span class="font-data-mono text-[10px] text-on-surface-variant">12:10:00</span>
+                                    </div>
+                                    <p class="text-xs text-on-surface-variant mt-xs leading-relaxed">Peak hour recovery
+                                        complete. Average speed returned to 55km/h.</p>
+                                </div>
+                            </div>
+                            <!-- Item 4 -->
+                            <div
+                                class="p-md hover:bg-surface-container-high transition-colors flex gap-md cursor-pointer">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-error-container/20 border border-error/30 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-error">emergency</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <h5 class="text-sm font-bold text-on-surface">Emergency Signal</h5>
+                                        <span class="font-data-mono text-[10px] text-on-surface-variant">11:05:44</span>
+                                    </div>
+                                    <p class="text-xs text-on-surface-variant mt-xs leading-relaxed">Stalled vehicle
+                                        detected in Lane 3. Automated dispatch notified.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm bg-surface-container/50 border-t border-outline-variant">
+                        <button class="w-full py-xs text-xs font-bold text-secondary hover:underline">View All
+                            Notifications</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Mobile Navigation Shell -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/80 backdrop-blur-md border-t border-outline-variant flex justify-around py-sm px-md z-[100]">
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] font-label-md">Home</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">videocam</span>
+            <span class="text-[10px] font-label-md">Live</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-secondary">
+            <span class="material-symbols-outlined">query_stats</span>
+            <span class="text-[10px] font-label-md font-bold">Analytics</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-label-md">Settings</span>
+        </button>
+    </nav>
+    <!-- Contextual Micro-Interactions Script -->
+    <script>
+        // Simple hover effect for chart responsiveness simulation
+        document.addEventListener('DOMContentLoaded', () => {
+            const heatmap = document.querySelector('.lg\\:col-span-7');
+            heatmap.addEventListener('mousemove', (e) => {
+                const rect = heatmap.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                // Add logic for dynamic tooltip if needed
+            });
+
+            // Export button interaction
+            const exportBtn = document.querySelector('.relative.group > button');
+            exportBtn.addEventListener('click', () => {
+                exportBtn.classList.add('scale-95');
+                setTimeout(() => exportBtn.classList.remove('scale-95'), 100);
+                console.log('Generating Report Bundle...');
+            });
+        });
+    </script>
+</body>
+
+</html>

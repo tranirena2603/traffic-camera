@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kinetic Logic - Live View</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#45464d",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c6c6cd",
+                        "primary-container": "#0f172a",
+                        "on-tertiary-fixed-variant": "#005321",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-dim": "#131315",
+                        "secondary-container": "#00a6e0",
+                        "on-background": "#e4e2e4",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-tertiary": "#003915",
+                        "on-secondary-fixed": "#001e2c",
+                        "inverse-on-surface": "#303032",
+                        "secondary": "#7bd0ff",
+                        "surface-container-low": "#1b1b1d",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-container": "#1f1f21",
+                        "on-primary": "#283044",
+                        "on-secondary-container": "#00374d",
+                        "on-tertiary-fixed": "#002109",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#353436",
+                        "inverse-surface": "#e4e2e4",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "on-primary-container": "#798098",
+                        "surface-tint": "#bec6e0",
+                        "outline": "#909097",
+                        "tertiary-fixed": "#6bff8f",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#00354a",
+                        "background": "#131315",
+                        "surface-bright": "#39393b",
+                        "tertiary-container": "#001d07",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#c4e7ff",
+                        "inverse-primary": "#565e74",
+                        "on-surface": "#e4e2e4",
+                        "tertiary-fixed-dim": "#4ae176",
+                        "surface-variant": "#353436",
+                        "primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "surface": "#131315",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary": "#4ae176",
+                        "on-tertiary-container": "#009542",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "gutter": "20px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["Geist"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "data-mono": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #131315;
+            color: #e4e2e4;
+            font-family: Inter, sans-serif;
+        }
+
+        .bounding-box {
+            position: absolute;
+            border-width: 2px;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .3;
+            }
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 10px rgba(123, 208, 255, 0.3);
+        }
+
+        .glow-green {
+            box-shadow: 0 0 10px rgba(74, 225, 118, 0.3);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        /*::-webkit-scrollbar-track {
+            background-color: #1f1f21;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #909097;
+            border-radius: 9999px;
+        }*/
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden">
+    <!-- SideNavBar (Shared Component) -->
+    <aside
+        class="hidden md:flex flex-col h-full w-64 bg-surface-container-low border-r border-outline-variant py-lg shrink-0">
+        <div class="px-md mb-xl">
+            <div class="flex items-center gap-sm mb-sm">
+                <span class="material-symbols-outlined text-secondary text-3xl"
+                    style="font-variation-settings: 'FILL' 1;">videocam</span>
+                <h1 class="font-headline-md text-headline-md font-bold text-secondary">Kinetic Logic</h1>
+            </div>
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70">Traffic Control Hub</p>
+        </div>
+        <nav class="flex-1 px-sm space-y-xs">
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-md text-label-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary bg-secondary-container/10 border-r-4 border-secondary font-bold transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">videocam</span>
+                <span class="font-label-md text-label-md">Live View</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="font-label-md text-label-md">Detections</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200"
+                href="#">
+                <span class="material-symbols-outlined">query_stats</span>
+                <span class="font-label-md text-label-md">Analytics</span>
+            </a>
+        </nav>
+        <div class="px-md mt-auto space-y-md">
+            <button
+                class="w-full flex items-center justify-center gap-sm py-sm rounded-xl bg-secondary text-on-secondary font-bold hover:brightness-110 transition-all">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                <span class="font-label-md text-label-md">Add Camera</span>
+            </button>
+            <div class="pt-md border-t border-outline-variant">
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="font-label-md text-label-md">Settings</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">help</span>
+                    <span class="font-label-md text-label-md">Support</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- TopAppBar (Shared Component) -->
+        <header
+            class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 flex justify-between items-center px-lg py-sm w-full border-b border-outline-variant">
+            <div class="flex items-center gap-md">
+                <button class="md:hidden text-on-surface">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="flex flex-col">
+                    <span class="font-headline-md text-headline-md font-bold text-secondary tracking-tight">Kinetic
+                        Logic</span>
+                    <span class="font-data-mono text-[10px] uppercase text-tertiary">System Status: Optimal</span>
+                </div>
+            </div>
+            <div class="hidden md:flex flex-1 max-w-md mx-xl">
+                <div class="relative w-full">
+                    <span
+                        class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input
+                        class="w-full bg-surface-container-low border border-outline rounded-full pl-xl pr-md py-xs text-sm focus:border-secondary outline-none transition-colors"
+                        placeholder="Search cameras, zones, or logs..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-md">
+                <div class="flex items-center gap-sm px-md">
+                    <span
+                        class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-sm rounded-full transition-colors cursor-pointer">sensors</span>
+                    <span
+                        class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-sm rounded-full transition-colors cursor-pointer">notifications</span>
+                    <span
+                        class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-sm rounded-full transition-colors cursor-pointer">schedule</span>
+                </div>
+                <div class="h-10 w-10 rounded-full border border-secondary overflow-hidden">
+                    <img class="w-full h-full object-cover"
+                        data-alt="A professional operator profile headshot in a high-tech control center background, with subtle blue rim lighting reflecting on their face, conveying authority and technical expertise in a cinematic cyberpunk style."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuASlueIyM_YI1ErRBCUUnQ68rBrXP3ZgKM114PYnKnyM5De09CjTkuXPoR1AhAPuKLBtb03hdkKqAgTC66iK8xOYQhHXHhAnlnuPt_fEFr9w6LO00P0nXw_Td2XViYN3liZmDnciO5qbiFf6rMzfMerxT0AiMop-9gTihn75cimwu844mnMVhrsNMiqP0Sib9iLh8oao7VuFLw-ni-iMiNHNqY6fx7fEXpG4L2DitYKO1XgVGhh3tDh5LK9KhGfqO7oB2-Tx4cjQrs" />
+                </div>
+            </div>
+        </header>
+        <main class="flex-1 overflow-hidden flex flex-col md:flex-row">
+            <!-- Feed Grid Canvas -->
+            <section class="flex-1 p-md lg:p-lg overflow-y-auto">
+                <div class="grid grid-cols-12 gap-gutter h-full">
+                    <!-- Main Large Feed -->
+                    <div
+                        class="col-span-12 lg:col-span-8 bg-surface-container relative rounded-xl border border-outline-variant overflow-hidden group">
+                        <div
+                            class="absolute top-md left-md z-10 flex items-center gap-sm bg-black/60 backdrop-blur-md px-md py-xs rounded-full border border-white/10">
+                            <span class="w-2 h-2 bg-tertiary rounded-full pulse-dot"></span>
+                            <span class="font-data-mono text-xs text-white">LIVE: STATION 01 - NORTH JUNCTION</span>
+                        </div>
+                        <div class="absolute top-md right-md z-10 flex items-center gap-xs">
+                            <button
+                                class="p-xs bg-black/60 backdrop-blur-md rounded border border-white/10 text-white hover:bg-black transition-colors">
+                                <span class="material-symbols-outlined text-sm">fullscreen</span>
+                            </button>
+                            <button
+                                class="p-xs bg-black/60 backdrop-blur-md rounded border border-white/10 text-white hover:bg-black transition-colors">
+                                <span class="material-symbols-outlined text-sm">settings_input_component</span>
+                            </button>
+                        </div>
+                        <!-- Object Detection Overlay -->
+                        <div class="absolute inset-0 z-[5] pointer-events-none p-md">
+                            <!-- Detection Boxes -->
+                            <div
+                                class="bounding-box border-secondary top-[20%] left-[30%] w-[120px] h-[80px] glow-blue">
+                                <span
+                                    class="absolute -top-6 left-0 bg-secondary text-on-secondary px-xs py-[2px] font-data-mono text-[10px] rounded-sm">CAR
+                                    [98%]</span>
+                            </div>
+                            <div
+                                class="bounding-box border-secondary top-[45%] left-[55%] w-[110px] h-[75px] glow-blue">
+                                <span
+                                    class="absolute -top-6 left-0 bg-secondary text-on-secondary px-xs py-[2px] font-data-mono text-[10px] rounded-sm">CAR
+                                    [94%]</span>
+                            </div>
+                            <div class="bounding-box border-tertiary top-[60%] left-[25%] w-[40px] h-[90px] glow-green">
+                                <span
+                                    class="absolute -top-6 left-0 bg-tertiary text-on-tertiary px-xs py-[2px] font-data-mono text-[10px] rounded-sm">PEDESTRIAN
+                                    [89%]</span>
+                            </div>
+                            <div
+                                class="bounding-box border-error top-[30%] left-[10%] w-[150px] h-[100px] border-dashed">
+                                <span
+                                    class="absolute -top-6 left-0 bg-error text-on-error px-xs py-[2px] font-data-mono text-[10px] rounded-sm">UNAUTHORIZED
+                                    ENTRY</span>
+                            </div>
+                        </div>
+                        <!-- Main Video Feed -->
+                        <div class="w-full h-full bg-cover bg-center"
+                            data-alt="High-angle cinematic surveillance view of a busy city intersection at dusk. The scene is filled with streams of light from car headlights and neon signs, creating a futuristic cyberpunk atmosphere with deep blues, oranges, and teals. The image looks like a high-definition real-time security feed with sharp details."
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCu_jy25GuPiF03YHIqXwiEPOP8ltpYaBQCABhsF5nGccveG3OLTq1SY6UC7BhtJk17MvWoDaiuo2dhSCdT5TBmZ6goetYyjdNv_Cq4LEaeXuP7OT1Jd-GA9jYdeahSdlHJAx7E9cttsx_4SnyJpYo_sL_NVz6pD44v_zzzotowuvgCod70Km0X676gp9CBShK1M92Kkgj15ESzSMtJ0kPXNw7IkXZy2Fe__O-1slqf4qJU2L35u23yEmmPdksomk8Y0J6NI1l3VyA')">
+                        </div>
+                        <!-- Video Stats Overlay -->
+                        <div class="absolute bottom-md left-md right-md z-10 flex justify-between items-end">
+                            <div
+                                class="bg-black/60 backdrop-blur-md p-sm rounded-lg border border-white/10 flex flex-col gap-xs">
+                                <div class="flex items-center gap-md">
+                                    <div class="flex flex-col">
+                                        <span class="text-[10px] text-on-surface-variant uppercase">Flow Rate</span>
+                                        <span class="font-data-mono text-sm text-secondary">142 vpm</span>
+                                    </div>
+                                    <div class="flex flex-col border-l border-outline-variant pl-md">
+                                        <span class="text-[10px] text-on-surface-variant uppercase">Congestion</span>
+                                        <span class="font-data-mono text-sm text-tertiary">Low</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-sm">
+                                <div
+                                    class="bg-black/60 backdrop-blur-md px-md py-xs rounded-full border border-white/10 font-data-mono text-[10px] text-white">
+                                    4K UHD | 60 FPS</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Secondary Grid Feeds -->
+                    <div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+                        <!-- Feed 2 -->
+                        <div
+                            class="flex-1 bg-surface-container relative rounded-xl border border-outline-variant overflow-hidden min-h-[180px]">
+                            <div
+                                class="absolute top-sm left-sm z-10 flex items-center gap-sm bg-black/60 backdrop-blur-md px-sm py-1 rounded-full border border-white/10">
+                                <span class="w-1.5 h-1.5 bg-tertiary rounded-full pulse-dot"></span>
+                                <span class="font-data-mono text-[10px] text-white">STATION 04 - TOLL PLAZA</span>
+                            </div>
+                            <div class="w-full h-full bg-cover bg-center"
+                                data-alt="Surveillance view of a multi-lane highway toll plaza at night. Symmetrical rows of bright yellow sodium lights illuminate the lanes. Cars are queued neatly, creating a sense of organized urban flow. Cool blue and industrial grey tones dominate the palette."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC7p0u3PCeyNcnMtjJ5ULD0BrEp7nV9NqELmBXCrafe3y4RZCzLJ4DaNkxIxUClmKyJ7XU4f9C7ry2AEvBBa3-Eo_r2l7wFak60etynDFFpGWbE5TdYyqEUGTCk8eMQjemgpSIc0bIdiPEDZQnhmfe4y0BYiCNnsEcbUpmYUfZTsdC-1a-mVQ6frRQ_HKLHe9aSOcItOtw2fsBnMy07ZOj98Nfi1su31RlORgJ-riHazyp2LukXjIkIAoH4y2mIF2UIvM0UcvHThzk')">
+                            </div>
+                        </div>
+                        <!-- Feed 3 -->
+                        <div
+                            class="flex-1 bg-surface-container relative rounded-xl border border-outline-variant overflow-hidden min-h-[180px]">
+                            <div
+                                class="absolute top-sm left-sm z-10 flex items-center gap-sm bg-black/60 backdrop-blur-md px-sm py-1 rounded-full border border-white/10">
+                                <span class="w-1.5 h-1.5 bg-tertiary rounded-full pulse-dot"></span>
+                                <span class="font-data-mono text-[10px] text-white">STATION 07 - WEST TUNNEL</span>
+                            </div>
+                            <div class="w-full h-full bg-cover bg-center"
+                                data-alt="Intense perspective view looking down a modern highway tunnel. The walls are lined with neon blue and white light strips, creating a high-speed, futuristic aesthetic. Minimalist traffic moves through the gleaming asphalt lanes under a high-contrast lighting setup."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEbdn0UO6r-bTGZpegu-JXfmdT7nllenk6MIdZcffpVK0JMw1W0xCBXnO5oC84A6OorWx8psPXty-ybw2omrvq7RE300vAxZ66sEZQlfZkksvch_MzYWz69wrYmudXUSl5vJvnZkCL0h1oazKKqwtKJVnwRw5IZ9pbph3KWvt_8ZJe2S8_0iGC-zn6Ls-JrCmFQYxt1hzjtvNCCOl2w6RMOCsKr72NRdFTKRWbvS2989jfBp33S6iWJHI8v_Ok6MlqIzd5Ul0PAYw')">
+                            </div>
+                        </div>
+                        <!-- Feed 4 -->
+                        <div
+                            class="flex-1 bg-surface-container relative rounded-xl border border-outline-variant overflow-hidden min-h-[180px]">
+                            <div
+                                class="absolute top-sm left-sm z-10 flex items-center gap-sm bg-black/60 backdrop-blur-md px-sm py-1 rounded-full border border-white/10">
+                                <span class="w-1.5 h-1.5 bg-tertiary rounded-full pulse-dot"></span>
+                                <span class="font-data-mono text-[10px] text-white">STATION 12 - PEDESTRIAN
+                                    BRIDGE</span>
+                            </div>
+                            <div class="w-full h-full bg-cover bg-center"
+                                data-alt="Overhead wide-angle view of a futuristic city pedestrian plaza during blue hour. Glowing geometric paving patterns intersect with modern architectural elements. Silhouettes of people move across the scene, highlighted by the soft ambient glow of nearby skyscrapers."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAukjdRsBTdgFGic2JiIyF79mbO96xyIxr2U6ibpPQkrSekYufmgLzqCwnuRJrKMDI6T6sXauJBYmTe0FjU8_Vbtsf4Y9xgfbOMq8NDqVh5p_6npUS7yphyOvt-9hiCRWnZHxrWotBuyHZB3LJmCik8fZoYgiKsVkphL5hp1JpUqPUS6VA_7r-34R5EOiYpYRkoeMafMdKfTj7hhgxd1SiwKh8S5oaRwRIrlpz6ky02YYhLLoFSHBsRqB0Vcj7JdKqwNTicSlqlPTw')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Sidebar Panel: Camera Selection & AI Event Log -->
+            <aside
+                class="w-full md:w-80 bg-surface-container-low border-l border-outline-variant flex flex-col shrink-0">
+                <!-- Camera Selection Tabs -->
+                <div class="p-md border-b border-outline-variant">
+                    <div class="flex items-center justify-between mb-md">
+                        <h3 class="font-headline-md text-sm font-bold text-on-surface">CAMERA CLUSTERS</h3>
+                        <span class="text-xs text-secondary font-data-mono">14 Active</span>
+                    </div>
+                    <div class="space-y-sm max-h-48 overflow-y-auto pr-xs">
+                        <div
+                            class="flex items-center justify-between p-sm rounded bg-secondary-container/10 border border-secondary/30">
+                            <div class="flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-secondary text-sm">videocam</span>
+                                <span class="font-label-md text-xs">Junction North (01)</span>
+                            </div>
+                            <span class="w-2 h-2 bg-tertiary rounded-full"></span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-sm rounded hover:bg-surface-container-highest transition-colors cursor-pointer border border-transparent">
+                            <div class="flex items-center gap-sm text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">videocam</span>
+                                <span class="font-label-md text-xs">Plaza Main (04)</span>
+                            </div>
+                            <span class="w-2 h-2 bg-tertiary rounded-full"></span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-sm rounded hover:bg-surface-container-highest transition-colors cursor-pointer border border-transparent">
+                            <div class="flex items-center gap-sm text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">videocam</span>
+                                <span class="font-label-md text-xs">Bridge South (12)</span>
+                            </div>
+                            <span class="w-2 h-2 bg-tertiary rounded-full"></span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-sm rounded opacity-50 border border-transparent">
+                            <div class="flex items-center gap-sm text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">videocam_off</span>
+                                <span class="font-label-md text-xs">Perimeter 09</span>
+                            </div>
+                            <span class="w-2 h-2 bg-error rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+                <!-- AI Event Log -->
+                <div class="flex-1 flex flex-col min-h-0">
+                    <div class="p-md flex items-center justify-between">
+                        <h3 class="font-headline-md text-sm font-bold text-on-surface">AI EVENT LOG</h3>
+                        <button class="text-on-surface-variant hover:text-secondary">
+                            <span class="material-symbols-outlined text-sm">filter_list</span>
+                        </button>
+                    </div>
+                    <div class="flex-1 overflow-y-auto px-md space-y-md pb-md">
+                        <!-- Log Entry -->
+                        <div class="flex gap-md group">
+                            <div class="flex flex-col items-center">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <div class="w-[1px] h-full bg-outline-variant group-last:hidden"></div>
+                            </div>
+                            <div class="flex-1 pb-md">
+                                <div class="flex justify-between items-start mb-1">
+                                    <span class="font-data-mono text-[10px] text-secondary">STATION 04</span>
+                                    <span class="font-data-mono text-[10px] text-on-surface-variant">14:28:44</span>
+                                </div>
+                                <p class="text-xs text-on-surface leading-snug">Heavy truck detected. Over-weight alert
+                                    triggered for Lane 3.</p>
+                                <div
+                                    class="mt-sm p-xs bg-surface-container-highest rounded border border-outline-variant/30 flex items-center gap-sm">
+                                    <div class="w-10 h-10 bg-slate-800 rounded flex-shrink-0 overflow-hidden">
+                                        <img class="w-full h-full object-cover"
+                                            data-alt="Close-up sharp technical crop of a modern white semi-truck moving through a toll lane, high-resolution details of the cab and license plate area visible against industrial grey concrete background."
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVdxONgnKxNIDL2au4TWu0S6K71gwrVT-TiJ62EkE4AQTF2GjIG5RivQ6lFhQ1BWkLvJS89q-YRZuUd9zigOAfP5EbpFd4UR-oxOCoOc9KfqmKmZdvFkmlz4MjTl3yxMgF56p3MLb1mWHbC5t30ToUVyhRI8sXJm0BKwKnDQnsYYotpthrVT1u_jqntfE1-LubUsV_j5jZvfKaM1jmIbL_yWjnBkowPeOlAYcnRNY4USh21xzn6yWsQRBnOixAzzjyllWft-B1--Q" />
+                                    </div>
+                                    <span class="text-[10px] font-data-mono text-tertiary">CONFIDENCE: 99.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Log Entry -->
+                        <div class="flex gap-md group">
+                            <div class="flex flex-col items-center">
+                                <div class="w-2 h-2 bg-error rounded-full mt-2 pulse-dot"></div>
+                                <div class="w-[1px] h-full bg-outline-variant group-last:hidden"></div>
+                            </div>
+                            <div class="flex-1 pb-md">
+                                <div class="flex justify-between items-start mb-1">
+                                    <span class="font-data-mono text-[10px] text-error">STATION 01</span>
+                                    <span class="font-data-mono text-[10px] text-on-surface-variant">14:27:12</span>
+                                </div>
+                                <p class="text-xs text-on-surface leading-snug">Pedestrian detected in restricted lane.
+                                    Dispatching alert to Sector 4.</p>
+                            </div>
+                        </div>
+                        <!-- Log Entry -->
+                        <div class="flex gap-md group">
+                            <div class="flex flex-col items-center">
+                                <div class="w-2 h-2 bg-on-surface-variant rounded-full mt-2"></div>
+                                <div class="w-[1px] h-full bg-outline-variant group-last:hidden"></div>
+                            </div>
+                            <div class="flex-1 pb-md">
+                                <div class="flex justify-between items-start mb-1">
+                                    <span class="font-data-mono text-[10px] text-on-surface-variant">STATION 07</span>
+                                    <span class="font-data-mono text-[10px] text-on-surface-variant">14:25:05</span>
+                                </div>
+                                <p class="text-xs text-on-surface leading-snug">Traffic density increasing in West
+                                    Tunnel. Switching to Active Flow control.</p>
+                            </div>
+                        </div>
+                        <!-- Log Entry -->
+                        <div class="flex gap-md group">
+                            <div class="flex flex-col items-center">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <div class="w-[1px] h-full bg-outline-variant group-last:hidden"></div>
+                            </div>
+                            <div class="flex-1 pb-md">
+                                <div class="flex justify-between items-start mb-1">
+                                    <span class="font-data-mono text-[10px] text-secondary">STATION 12</span>
+                                    <span class="font-data-mono text-[10px] text-on-surface-variant">14:23:59</span>
+                                </div>
+                                <p class="text-xs text-on-surface leading-snug">Automated lighting adjusted for cloud
+                                    cover optimization.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="m-md py-sm border border-outline rounded-lg text-xs font-label-md hover:bg-surface-container-highest transition-all">
+                        VIEW ALL ALERTS
+                    </button>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <!-- Bottom Navigation (Mobile Only - Shared Component Logic) -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-low border-t border-outline-variant px-md py-sm flex justify-around items-center z-50">
+        <a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+            <span class="material-symbols-outlined text-xl">dashboard</span>
+            <span class="text-[10px]">Home</span>
+        </a>
+        <a class="flex flex-col items-center gap-xs text-secondary font-bold" href="#">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">videocam</span>
+            <span class="text-[10px]">Live</span>
+        </a>
+        <a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+            <span class="material-symbols-outlined text-xl">analytics</span>
+            <span class="text-[10px]">Detect</span>
+        </a>
+        <a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+            <span class="material-symbols-outlined text-xl">settings</span>
+            <span class="text-[10px]">Setup</span>
+        </a>
+    </nav>
+    <script>
+        // Micro-interaction: Bounding box jitter for "real-time" feel
+        const boxes = document.querySelectorAll('.bounding-box');
+        setInterval(() => {
+            boxes.forEach(box => {
+                const jitterX = (Math.random() - 0.5) * 2;
+                const jitterY = (Math.random() - 0.5) * 2;
+                box.style.transform = `translate(${jitterX}px, ${jitterY}px)`;
+            });
+        }, 150);
+
+        // Simulate new log entries periodically
+        const logContainer = document.querySelector('.overflow-y-auto.px-md');
+        const eventTypes = [
+            { station: '04', text: 'Vehicle speeding detected.', color: 'text-error' },
+            { station: '12', text: 'Bridge occupancy reached 70%.', color: 'text-secondary' },
+            { station: '01', text: 'Obstacle detected in shoulder.', color: 'text-error' }
+        ];
+
+        function addLog() {
+            const ev = eventTypes[Math.floor(Math.random() * eventTypes.length)];
+            const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+
+            const logEntry = document.createElement('div');
+            logEntry.className = 'flex gap-md group animate-pulse';
+            logEntry.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <div class="w-2 h-2 ${ev.color === 'text-error' ? 'bg-error' : 'bg-secondary'} rounded-full mt-2"></div>
+                    <div class="w-[1px] h-full bg-outline-variant group-last:hidden"></div>
+                </div>
+                <div class="flex-1 pb-md">
+                    <div class="flex justify-between items-start mb-1">
+                        <span class="font-data-mono text-[10px] ${ev.color}">STATION ${ev.station}</span>
+                        <span class="font-data-mono text-[10px] text-on-surface-variant">${time}</span>
+                    </div>
+                    <p class="text-xs text-on-surface leading-snug">${ev.text}</p>
+                </div>
+            `;
+
+            logContainer.prepend(logEntry);
+            setTimeout(() => logEntry.classList.remove('animate-pulse'), 2000);
+
+            if (logContainer.children.length > 10) {
+                logContainer.lastElementChild.remove();
+            }
+        }
+
+        setInterval(addLog, 12000);
+    </script>
+</body>
+
+</html>

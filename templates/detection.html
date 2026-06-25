@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Detections | Kinetic Logic</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#45464d",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c6c6cd",
+                        "primary-container": "#0f172a",
+                        "on-tertiary-fixed-variant": "#005321",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-dim": "#131315",
+                        "secondary-container": "#00a6e0",
+                        "on-background": "#e4e2e4",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-tertiary": "#003915",
+                        "on-secondary-fixed": "#001e2c",
+                        "inverse-on-surface": "#303032",
+                        "secondary": "#7bd0ff",
+                        "surface-container-low": "#1b1b1d",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-container": "#1f1f21",
+                        "on-primary": "#283044",
+                        "on-secondary-container": "#00374d",
+                        "on-tertiary-fixed": "#002109",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#353436",
+                        "inverse-surface": "#e4e2e4",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "on-primary-container": "#798098",
+                        "surface-tint": "#bec6e0",
+                        "outline": "#909097",
+                        "tertiary-fixed": "#6bff8f",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#00354a",
+                        "background": "#131315",
+                        "surface-bright": "#39393b",
+                        "tertiary-container": "#001d07",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#c4e7ff",
+                        "inverse-primary": "#565e74",
+                        "on-surface": "#e4e2e4",
+                        "tertiary-fixed-dim": "#4ae176",
+                        "surface-variant": "#353436",
+                        "primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "surface": "#131315",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary": "#4ae176",
+                        "on-tertiary-container": "#009542",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "gutter": "20px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["Geist"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "data-mono": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            background-color: #131315;
+            color: #e4e2e4;
+            overflow-x: hidden;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1b1b1d;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #45464d;
+            border-radius: 2px;
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 12px rgba(123, 208, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md antialiased selection:bg-secondary/30">
+    <div class="flex min-h-screen">
+        <!-- SideNavBar -->
+        <aside
+            class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 z-50 bg-surface-container-low border-r border-outline-variant py-lg">
+            <div class="px-md mb-xl">
+                <div class="flex items-center gap-sm mb-xs">
+                    <span
+                        class="material-symbols-outlined text-secondary font-headline-md text-headline-md">videocam</span>
+                    <h1 class="font-headline-md text-headline-md font-bold text-secondary">Kinetic Logic</h1>
+                </div>
+                <p class="font-label-md text-label-md text-on-surface-variant">Traffic Control Hub</p>
+            </div>
+            <nav class="flex-1 space-y-xs px-sm">
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-label-md text-label-md">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">videocam</span>
+                    <span class="font-label-md text-label-md">Live View</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-secondary bg-secondary-container/10 border-r-4 border-secondary font-bold rounded-l-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span class="font-label-md text-label-md">Detections</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">query_stats</span>
+                    <span class="font-label-md text-label-md">Analytics</span>
+                </a>
+            </nav>
+            <div class="px-md py-md border-t border-outline-variant/30">
+                <button
+                    class="w-full flex items-center justify-center gap-sm bg-secondary-container text-on-secondary-container py-sm rounded-xl font-bold hover:opacity-90 transition-all">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Add Camera</span>
+                </button>
+            </div>
+            <div class="space-y-xs px-sm mt-auto">
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 rounded-lg"
+                    href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="font-label-md text-label-md">Settings</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 rounded-lg"
+                    href="#">
+                    <span class="material-symbols-outlined">help</span>
+                    <span class="font-label-md text-label-md">Support</span>
+                </a>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 md:ml-64 flex flex-col min-h-screen relative overflow-hidden">
+            <!-- TopAppBar -->
+            <header
+                class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant flex justify-between items-center px-lg py-sm w-full">
+                <div class="flex items-center gap-md">
+                    <span class="font-headline-md text-headline-md font-bold text-secondary tracking-tight">Detections
+                        Log</span>
+                    <div
+                        class="hidden lg:flex items-center bg-surface-container-high px-md py-xs rounded-full border border-outline-variant group focus-within:border-secondary transition-all">
+                        <span class="material-symbols-outlined text-outline text-[20px] mr-sm">search</span>
+                        <input
+                            class="bg-transparent border-none focus:ring-0 text-label-md font-label-md text-on-surface placeholder:text-outline w-64"
+                            placeholder="Search plates, locations..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-md">
+                    <button
+                        class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+                        <span class="material-symbols-outlined">sensors</span>
+                    </button>
+                    <button
+                        class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors relative">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span
+                            class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+                    </button>
+                    <button
+                        class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </button>
+                    <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A professional close-up headshot of a technical system operator in a modern surveillance room, featuring soft cinematic lighting with subtle blue and orange highlights reflecting on their face, conveying a sense of focus and expertise in a high-tech traffic management environment."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhkOxjymNmckGqwfVrzyvdATUo0eDw9N_fHsRMHIR1pMSrrwVTzZOh-2WKwD92Ux1KEWLlQM4yFx74FHZWkDpqHj48OPGjXMUrYJR75PjdvWQDSxH_hrZIP5_VB8u8XAyJlp3UY5abbq0tf4JvoNpoO86W6TBl4LP0sBZOkZwb7Klv583jdY6oyTAu3SRB5EjHYj8Vzy-K7GNpqHYHq-akEFd7qAa0rlBfIfuEv520ot2sDCG0WdGSmuQX6r7YGUZpY9XG2933lWc" />
+                    </div>
+                </div>
+            </header>
+            <div class="flex flex-1 overflow-hidden">
+                <!-- Filter Sidebar -->
+                <aside
+                    class="w-72 border-r border-outline-variant bg-surface-container-lowest p-lg hidden xl:block overflow-y-auto custom-scrollbar">
+                    <h3 class="font-label-md text-label-md font-bold text-on-surface mb-md flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        FILTER DETECTIONS
+                    </h3>
+                    <div class="space-y-xl">
+                        <!-- Vehicle Type -->
+                        <section>
+                            <span
+                                class="font-label-md text-label-md text-on-surface-variant mb-sm block uppercase tracking-wider">Vehicle
+                                Type</span>
+                            <div class="space-y-sm">
+                                <label class="flex items-center gap-sm cursor-pointer group">
+                                    <input checked=""
+                                        class="form-checkbox bg-surface-container-high border-outline rounded w-4 h-4 text-secondary focus:ring-secondary/50"
+                                        type="checkbox" />
+                                    <span
+                                        class="font-body-md text-body-md text-on-surface group-hover:text-secondary transition-colors">Car</span>
+                                </label>
+                                <label class="flex items-center gap-sm cursor-pointer group">
+                                    <input checked=""
+                                        class="form-checkbox bg-surface-container-high border-outline rounded w-4 h-4 text-secondary focus:ring-secondary/50"
+                                        type="checkbox" />
+                                    <span
+                                        class="font-body-md text-body-md text-on-surface group-hover:text-secondary transition-colors">Motorbike</span>
+                                </label>
+                                <label class="flex items-center gap-sm cursor-pointer group">
+                                    <input
+                                        class="form-checkbox bg-surface-container-high border-outline rounded w-4 h-4 text-secondary focus:ring-secondary/50"
+                                        type="checkbox" />
+                                    <span
+                                        class="font-body-md text-body-md text-on-surface group-hover:text-secondary transition-colors">Pedestrian</span>
+                                </label>
+                                <label class="flex items-center gap-sm cursor-pointer group">
+                                    <input
+                                        class="form-checkbox bg-surface-container-high border-outline rounded w-4 h-4 text-secondary focus:ring-secondary/50"
+                                        type="checkbox" />
+                                    <span
+                                        class="font-body-md text-body-md text-on-surface group-hover:text-secondary transition-colors">Truck</span>
+                                </label>
+                            </div>
+                        </section>
+                        <!-- Time Range -->
+                        <section>
+                            <span
+                                class="font-label-md text-label-md text-on-surface-variant mb-sm block uppercase tracking-wider">Time
+                                Range</span>
+                            <div class="space-y-sm">
+                                <div class="relative">
+                                    <select
+                                        class="w-full bg-surface-container-high border border-outline-variant rounded-lg px-md py-sm appearance-none font-label-md text-label-md focus:border-secondary focus:ring-0">
+                                        <option>Last 1 Hour</option>
+                                        <option selected="">Last 24 Hours</option>
+                                        <option>Last 7 Days</option>
+                                        <option>Custom Range</option>
+                                    </select>
+                                    <span
+                                        class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+                                </div>
+                            </div>
+                        </section>
+                        <!-- Confidence Score -->
+                        <section>
+                            <span
+                                class="font-label-md text-label-md text-on-surface-variant mb-sm block uppercase tracking-wider">Min
+                                Confidence</span>
+                            <input
+                                class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary"
+                                max="100" min="0" type="range" value="85" />
+                            <div class="flex justify-between mt-sm">
+                                <span class="font-data-mono text-data-mono text-outline text-xs">0%</span>
+                                <span class="font-data-mono text-data-mono text-secondary text-xs">85%</span>
+                                <span class="font-data-mono text-data-mono text-outline text-xs">100%</span>
+                            </div>
+                        </section>
+                        <!-- Location -->
+                        <section>
+                            <span
+                                class="font-label-md text-label-md text-on-surface-variant mb-sm block uppercase tracking-wider">Location
+                                Zone</span>
+                            <div class="grid grid-cols-2 gap-xs">
+                                <button
+                                    class="px-sm py-xs text-xs font-label-md border border-secondary text-secondary bg-secondary/10 rounded-full">Zone
+                                    A</button>
+                                <button
+                                    class="px-sm py-xs text-xs font-label-md border border-outline-variant text-outline rounded-full hover:border-secondary transition-colors">Zone
+                                    B</button>
+                                <button
+                                    class="px-sm py-xs text-xs font-label-md border border-outline-variant text-outline rounded-full hover:border-secondary transition-colors">Zone
+                                    C</button>
+                                <button
+                                    class="px-sm py-xs text-xs font-label-md border border-outline-variant text-outline rounded-full hover:border-secondary transition-colors">Gateway</button>
+                            </div>
+                        </section>
+                    </div>
+                    <button
+                        class="w-full mt-xl py-sm bg-surface-container-highest text-on-surface font-bold rounded-lg border border-outline-variant hover:bg-surface-bright transition-all">
+                        Reset All Filters
+                    </button>
+                </aside>
+                <!-- Grid Canvas -->
+                <div class="flex-1 p-lg overflow-y-auto custom-scrollbar bg-surface">
+                    <!-- Stats Ribbon -->
+                    <div class="flex flex-wrap gap-md mb-lg">
+                        <div
+                            class="flex-1 min-w-[200px] bg-surface-container-low p-md rounded-xl border border-outline-variant flex items-center justify-between">
+                            <div>
+                                <p class="font-label-md text-label-md text-outline">Total Detections</p>
+                                <p class="font-headline-md text-headline-md font-bold text-secondary">24,812</p>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-secondary bg-secondary/10 p-sm rounded-lg">analytics</span>
+                        </div>
+                        <div
+                            class="flex-1 min-w-[200px] bg-surface-container-low p-md rounded-xl border border-outline-variant flex items-center justify-between">
+                            <div>
+                                <p class="font-label-md text-label-md text-outline">Avg. Confidence</p>
+                                <p class="font-headline-md text-headline-md font-bold text-tertiary">94.2%</p>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-tertiary bg-tertiary/10 p-sm rounded-lg">verified</span>
+                        </div>
+                        <div
+                            class="flex-1 min-w-[200px] bg-surface-container-low p-md rounded-xl border border-outline-variant flex items-center justify-between">
+                            <div>
+                                <p class="font-label-md text-label-md text-outline">Active Sensors</p>
+                                <p class="font-headline-md text-headline-md font-bold text-on-surface">12</p>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-outline bg-surface-container-highest p-sm rounded-lg">sensors</span>
+                        </div>
+                    </div>
+                    <!-- Grid Controls -->
+                    <div class="flex justify-between items-center mb-md">
+                        <h2 class="font-label-md text-label-md text-on-surface-variant">SHOWING 24 RESULTS FOR <span
+                                class="text-secondary font-bold">"LAST 24 HOURS"</span></h2>
+                        <div class="flex items-center gap-sm">
+                            <span class="text-outline font-label-md text-label-md">Sort by:</span>
+                            <button class="flex items-center gap-xs font-label-md text-label-md text-on-surface">
+                                Newest First
+                                <span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- The Bento Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+                        <!-- Detection Card 1 -->
+                        <div
+                            class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-all duration-300 glow-blue">
+                            <div class="relative h-48 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="A high-definition cropped view of a dark blue sedan moving through a modern urban intersection at night. The image is crisp with motion blur only in the background, lit by cool-toned streetlights and neon signage reflecting on the car's sleek finish. Professional surveillance aesthetic with a digital grid overlay."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBozNF9neR1SYyifxHALdxxncA5EXJ1eM1rOgy40GdRkr651DLwtKU4VTV8lP5Y1giv1qKaWTbWsyZ1k2STqf0mM8jYY0pj1QtIO4cOpkQ9NbvoKBBQ8LXq6Z_HaKBKIIM6GmWyGIwMo78ocY2xiguVMID6IcCAkh-rjs3wNMInXsjQSyo6ylEk6fczzSt3lcZTB0H_LfjxE_v2vzRPQQDxw3PiFh8wPFj-DsqhtqutixkWv_pYSo6LKCR-buJ2RjJeT2TjuyAchs4" />
+                                <div
+                                    class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-sm px-sm py-xs rounded border border-outline-variant/50">
+                                    <span class="font-data-mono text-data-mono text-xs text-tertiary">98.4% CONF</span>
+                                </div>
+                                <div class="absolute bottom-sm left-sm">
+                                    <span
+                                        class="bg-secondary text-on-secondary px-sm py-xs rounded text-[10px] font-bold uppercase">Car</span>
+                                </div>
+                            </div>
+                            <div class="p-md">
+                                <div class="flex justify-between items-start mb-sm">
+                                    <div>
+                                        <p
+                                            class="font-data-mono text-data-mono text-lg font-bold text-on-surface tracking-wider">
+                                            ABC-1234</p>
+                                        <p class="font-label-md text-label-md text-outline">Detected License Plate</p>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-secondary cursor-pointer">open_in_new</span>
+                                </div>
+                                <div class="space-y-xs pt-sm border-t border-outline-variant/30">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Location:</span>
+                                        <span class="font-label-md text-label-md text-on-surface">North Gateway - Cam
+                                            04</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Timestamp:</span>
+                                        <span class="font-data-mono text-data-mono text-xs text-on-surface">Oct 24, 2023
+                                            | 14:32:05</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Detection Card 2 -->
+                        <div
+                            class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-all duration-300">
+                            <div class="relative h-48 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="A telephoto surveillance crop of a white delivery van parked on a busy city street. High-tech digital indicators highlighting the license plate area. Bright midday sun casting sharp shadows, clear visibility of the vehicle's logo and cargo area. Cinematic urban monitoring style with high contrast."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6WLLeDytIFfjU9sJ3oW1rIzXQFdHU4F-u3tAQR89gfQ2csPau-Cn_wgaJSnIqs9wEhvdifwZQFtfwWHZLjRDJs-B9yR6sXksTG8KV0saKIwquzdlBB5myddW1tniqBBwSxArdLaQQTdCm9QwvaO40A5XNLCmIg8VVzIdLqVuT6MH-JmSSooJJx-HmcNiSFduKpKmT0gGgudgJBeWlBDM_6bQ1h8ezcDCbtJvkAVpz0xGFExWXBaCHJuqnKA9A83kllFD3dObQItQ" />
+                                <div
+                                    class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-sm px-sm py-xs rounded border border-outline-variant/50">
+                                    <span class="font-data-mono text-data-mono text-xs text-tertiary">92.1% CONF</span>
+                                </div>
+                                <div class="absolute bottom-sm left-sm">
+                                    <span
+                                        class="bg-secondary text-on-secondary px-sm py-xs rounded text-[10px] font-bold uppercase">Truck</span>
+                                </div>
+                            </div>
+                            <div class="p-md">
+                                <div class="flex justify-between items-start mb-sm">
+                                    <div>
+                                        <p
+                                            class="font-data-mono text-data-mono text-lg font-bold text-on-surface tracking-wider">
+                                            XYZ-9876</p>
+                                        <p class="font-label-md text-label-md text-outline">Detected License Plate</p>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-secondary cursor-pointer">open_in_new</span>
+                                </div>
+                                <div class="space-y-xs pt-sm border-t border-outline-variant/30">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Location:</span>
+                                        <span class="font-label-md text-label-md text-on-surface">Main St. South - Cam
+                                            12</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-data-mono text-data-mono text-xs text-on-surface">Oct 24, 2023
+                                            | 14:31:48</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Detection Card 3 -->
+                        <div
+                            class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-all duration-300">
+                            <div class="relative h-48 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="A focused surveillance image of a red sport motorcycle leaning into a curve at a traffic signal. High shutter speed captures the detail of the rider's gear and the bike's mechanical components. Golden hour lighting creates a warm glow on the metallic surfaces. Technical UI borders around the detected object."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhI9M5AxDPBnd-0wJDweDMJC-Oy4n-4jBdpDgWZGI4d7aH6BYsis8bLzUHSdYjaCNSbRwwrYUYHDMmUQkOZU_VwRMcG3vbqGlh4hocqM5Jl3ZNdYB8_7JXa-tkgz4mKqTAkB20936oyXalJKMA6wf5fv8Z9L3QVW1n2ppPFIPq-rbmE5Gn_tuF6pcMONr0VROuQL_nmVh9ZfhfgIOtuQgwi7OtffCeCPKNjmvPc-KgH7PXiSkdptck62jravsSpDqNYkTywfPjoOw" />
+                                <div
+                                    class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-sm px-sm py-xs rounded border border-outline-variant/50">
+                                    <span class="font-data-mono text-data-mono text-xs text-error">78.5% CONF</span>
+                                </div>
+                                <div class="absolute bottom-sm left-sm">
+                                    <span
+                                        class="bg-secondary text-on-secondary px-sm py-xs rounded text-[10px] font-bold uppercase">Motorbike</span>
+                                </div>
+                            </div>
+                            <div class="p-md">
+                                <div class="flex justify-between items-start mb-sm">
+                                    <div>
+                                        <p
+                                            class="font-data-mono text-data-mono text-lg font-bold text-on-surface tracking-wider">
+                                            MOTO-K1</p>
+                                        <p class="font-label-md text-label-md text-outline">Detected License Plate</p>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-secondary cursor-pointer">open_in_new</span>
+                                </div>
+                                <div class="space-y-xs pt-sm border-t border-outline-variant/30">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Location:</span>
+                                        <span class="font-label-md text-label-md text-on-surface">Highway Exit 14</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-data-mono text-data-mono text-xs text-on-surface">Oct 24, 2023
+                                            | 14:30:12</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Repeat/Variation for Bento feel -->
+                        <!-- Detection Card 4 -->
+                        <div
+                            class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-all duration-300 glow-blue">
+                            <div class="relative h-48 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="A night-vision infrared camera view of a silver SUV entering a secure parking facility. The license plate is illuminated by IR emitters, making the alphanumeric characters glow brightly against the dark metallic surface. High contrast, monochromatic green-tinted night-vision aesthetic with digital sensor data overlays."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxIYsGok_wXw35cYMEl-bj03GXeErQ6XR5U7QSb5jR4fSvkeqCb4MwtuGwYi-skYYg94DXmktT9qDbdOy4Rq3GzK7IAXzTCS6IkOCOHLtuO-BBk4HO_udlEYoLHzId9Q8kSdfg4Kz_lILZeV-pyabkiZnwlTLXPhwxJT6sOH4FiHCazaqnhy6c6j-1DGSGAkgBnH_CSQ7ar6XuW-P7FPeFu-4aA_kYUiPXIgbmZ3MOOLPAj8uGZK-gGGYp17gjkmGFlHljp3wQuE" />
+                                <div
+                                    class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-sm px-sm py-xs rounded border border-outline-variant/50">
+                                    <span class="font-data-mono text-data-mono text-xs text-tertiary">99.1% CONF</span>
+                                </div>
+                                <div class="absolute bottom-sm left-sm">
+                                    <span
+                                        class="bg-secondary text-on-secondary px-sm py-xs rounded text-[10px] font-bold uppercase">Car</span>
+                                </div>
+                            </div>
+                            <div class="p-md">
+                                <div class="flex justify-between items-start mb-sm">
+                                    <div>
+                                        <p
+                                            class="font-data-mono text-data-mono text-lg font-bold text-on-surface tracking-wider">
+                                            KNT-0044</p>
+                                        <p class="font-label-md text-label-md text-outline">Detected License Plate</p>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-secondary cursor-pointer">open_in_new</span>
+                                </div>
+                                <div class="space-y-xs pt-sm border-t border-outline-variant/30">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Location:</span>
+                                        <span class="font-label-md text-label-md text-on-surface">Zone B Entry</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-data-mono text-data-mono text-xs text-on-surface">Oct 24, 2023
+                                            | 14:28:55</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 5 -->
+                        <div
+                            class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-all duration-300">
+                            <div class="relative h-48 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="A zoomed-in surveillance shot of a city bus at a stop, showing passengers boarding. Focus is on the high-contrast LED destination display and the license plate. Neutral daylight with soft overcast shadows, emphasizing the industrial textures of the bus and the pavement."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMiu20Tx3FKtpOlYlBu9W1ojXQu2WBeRSj8AfKjSoX57k1Anu2vCZZWg6nEHoUASKzAhqAFXGA71eFjtnaLI7522XLpDYBfCwh0-CV7BPPpKCboJoq8Qm8fDzxpqXKlTC259cbZRHm7o197R72h39y7TYOMtQJ9imcLvgn0veqqkdgzjvEN353lp3ycuH7XV9bIdz4DfIhKqQxe9peT1AoGuPFyePSqGC08XP2hy5UzZcspLt227dc34nu8TxXMOiVPcwhgv1ic9s" />
+                                <div
+                                    class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-sm px-sm py-xs rounded border border-outline-variant/50">
+                                    <span class="font-data-mono text-data-mono text-xs text-tertiary">95.0% CONF</span>
+                                </div>
+                                <div class="absolute bottom-sm left-sm">
+                                    <span
+                                        class="bg-secondary text-on-secondary px-sm py-xs rounded text-[10px] font-bold uppercase">Truck</span>
+                                </div>
+                            </div>
+                            <div class="p-md">
+                                <div class="flex justify-between items-start mb-sm">
+                                    <div>
+                                        <p
+                                            class="font-data-mono text-data-mono text-lg font-bold text-on-surface tracking-wider">
+                                            BUS-770</p>
+                                        <p class="font-label-md text-label-md text-outline">Detected License Plate</p>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-secondary cursor-pointer">open_in_new</span>
+                                </div>
+                                <div class="space-y-xs pt-sm border-t border-outline-variant/30">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Location:</span>
+                                        <span class="font-label-md text-label-md text-on-surface">Plaza Central</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-data-mono text-data-mono text-xs text-on-surface">Oct 24, 2023
+                                            | 14:25:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 6 -->
+                        <div
+                            class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-all duration-300">
+                            <div class="relative h-48 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Close-up of a high-end luxury electric car gliding through a modern corporate park. The vehicle is sleek and reflective, mirroring the glass architecture nearby. Soft morning light, technical blue tone, clear sharp details of the license plate and manufacturer badge."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBThEgEJwlUcxHkW0HOL71wMUIJnVK41F8PHPkUatdJfwL8pc4DAxLcQBbqe1gbxDUA-2R1xLFEHBtpBaLUTv5NifJbVG9_ALuM-MzruNufXHbtQQ4dDEYvENzV64yZdoAiTyiWPfHB-xRiI3urmWZcwVuScBce-UBtEe68vHvGKGLZAckYk7QmOro1eB2GGQoXmrt5YKpWvoY3aAjMNDhRkEeEtXSv64d4zFztf95Rey9eSwcoYELJqTiF-TzYtvyPI4YBzLL4_MM" />
+                                <div
+                                    class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-sm px-sm py-xs rounded border border-outline-variant/50">
+                                    <span class="font-data-mono text-data-mono text-xs text-tertiary">97.8% CONF</span>
+                                </div>
+                                <div class="absolute bottom-sm left-sm">
+                                    <span
+                                        class="bg-secondary text-on-secondary px-sm py-xs rounded text-[10px] font-bold uppercase">Car</span>
+                                </div>
+                            </div>
+                            <div class="p-md">
+                                <div class="flex justify-between items-start mb-sm">
+                                    <div>
+                                        <p
+                                            class="font-data-mono text-data-mono text-lg font-bold text-on-surface tracking-wider">
+                                            EV-2024</p>
+                                        <p class="font-label-md text-label-md text-outline">Detected License Plate</p>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-secondary cursor-pointer">open_in_new</span>
+                                </div>
+                                <div class="space-y-xs pt-sm border-t border-outline-variant/30">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Location:</span>
+                                        <span class="font-label-md text-label-md text-on-surface">Tech Hub Dr.</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-data-mono text-data-mono text-xs text-on-surface">Oct 24, 2023
+                                            | 14:22:18</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 7 -->
+                        <div
+                            class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-all duration-300">
+                            <div class="relative h-48 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="A surveillance view of a black SUV during a heavy rainstorm. Water droplets are visible on the lens, and the car's headlights create a bright glare. The license plate is partially obscured by spray but still legible under the technical image enhancement filters of the software."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn9WZ630g2_8qG06BpqK0Oh8lmI2v2mQaWmzqUYWtSIjzc3XSN_9PkTklnrgRI8pxl_IG8U2e7VkduSSQbs9ocFtoyXNCG4juJS59G0Ex8NitFGSnnMZ8dyRthOZn0gjiledauhVav0MOD3z6mVeOVNgbpC1u9s7vln8IWNrjktZLW9KhRLqe2MiH2JqCM1VTxYlKxQOQtMmFkmpqBXg8RdsR021UgzQqozUY1EWm22qJxE4kPi0kzCKf7bYhy7PD8Gu9jQ0qP1m8" />
+                                <div
+                                    class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-sm px-sm py-xs rounded border border-outline-variant/50">
+                                    <span class="font-data-mono text-data-mono text-xs text-secondary">86.4% CONF</span>
+                                </div>
+                                <div class="absolute bottom-sm left-sm">
+                                    <span
+                                        class="bg-secondary text-on-secondary px-sm py-xs rounded text-[10px] font-bold uppercase">Car</span>
+                                </div>
+                            </div>
+                            <div class="p-md">
+                                <div class="flex justify-between items-start mb-sm">
+                                    <div>
+                                        <p
+                                            class="font-data-mono text-data-mono text-lg font-bold text-on-surface tracking-wider">
+                                            WET-303</p>
+                                        <p class="font-label-md text-label-md text-outline">Detected License Plate</p>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-secondary cursor-pointer">open_in_new</span>
+                                </div>
+                                <div class="space-y-xs pt-sm border-t border-outline-variant/30">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Location:</span>
+                                        <span class="font-label-md text-label-md text-on-surface">River Bridge - Cam
+                                            02</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-data-mono text-data-mono text-xs text-on-surface">Oct 24, 2023
+                                            | 14:19:44</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 8 -->
+                        <div
+                            class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-all duration-300 glow-blue">
+                            <div class="relative h-48 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Surveillance crop of a classic vintage motorcycle parked on a cobblestone street. The chrome surfaces reflect the historical buildings around it. Detailed view of the custom leather seat and engine components, with a digital scan focus on the vintage-style license plate."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo89qqbpon5-LkpktAtfK-YjpM1nlSZBprAfK-rclGTfq6HQbOQ1cDVAmj0R-SIswHTdrxapSOMhAH9kcKofbXfxPghjklVdRWs3V0dQGwxlMHzHo1lHsXnqQEDMprydjMaJDME2VDfmNt0pd9ro_8BW-IsEr9TBvVZiEryLl6I1PSl1ZJ9KS7WI445IduKbtp8vkhswXrRdakRuGge9EjGBiMAnebbkioCubY-xrThzlN8_1nQ_3OsoL_BcjnIoAgwWn_ViQX0LM" />
+                                <div
+                                    class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-sm px-sm py-xs rounded border border-outline-variant/50">
+                                    <span class="font-data-mono text-data-mono text-xs text-tertiary">91.3% CONF</span>
+                                </div>
+                                <div class="absolute bottom-sm left-sm">
+                                    <span
+                                        class="bg-secondary text-on-secondary px-sm py-xs rounded text-[10px] font-bold uppercase">Motorbike</span>
+                                </div>
+                            </div>
+                            <div class="p-md">
+                                <div class="flex justify-between items-start mb-sm">
+                                    <div>
+                                        <p
+                                            class="font-data-mono text-data-mono text-lg font-bold text-on-surface tracking-wider">
+                                            OLD-SKOOL</p>
+                                        <p class="font-label-md text-label-md text-outline">Detected License Plate</p>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-secondary cursor-pointer">open_in_new</span>
+                                </div>
+                                <div class="space-y-xs pt-sm border-t border-outline-variant/30">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-label-md text-label-md text-outline">Location:</span>
+                                        <span class="font-label-md text-label-md text-on-surface">Old Town Square</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-data-mono text-data-mono text-xs text-on-surface">Oct 24, 2023
+                                            | 14:15:22</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="mt-2xl flex items-center justify-between border-t border-outline-variant pt-lg">
+                        <p class="font-label-md text-label-md text-outline">Showing 1 to 24 of 1,482 detections</p>
+                        <div class="flex items-center gap-xs">
+                            <button
+                                class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-outline hover:border-secondary hover:text-secondary transition-all">
+                                <span class="material-symbols-outlined">chevron_left</span>
+                            </button>
+                            <button
+                                class="w-10 h-10 flex items-center justify-center rounded-lg bg-secondary text-on-secondary font-bold font-label-md">1</button>
+                            <button
+                                class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:border-secondary transition-all">2</button>
+                            <button
+                                class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:border-secondary transition-all">3</button>
+                            <span class="px-sm text-outline">...</span>
+                            <button
+                                class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:border-secondary transition-all">62</button>
+                            <button
+                                class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-outline hover:border-secondary hover:text-secondary transition-all">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Mobile Navigation (Suppressed per logic, but shown if needed for UX flow) -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container border-t border-outline-variant px-lg py-sm flex justify-around items-center z-50">
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] font-bold">Dash</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-secondary">
+            <span class="material-symbols-outlined">analytics</span>
+            <span class="text-[10px] font-bold">Detect</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">videocam</span>
+            <span class="text-[10px] font-bold">Live</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-bold">Set</span>
+        </button>
+    </nav>
+    <script>
+        // Simple Interaction Logic
+        document.querySelectorAll('.form-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                console.log('Filter updated');
+                // Trigger grid refresh animation
+                const mainGrid = document.querySelector('.grid');
+                mainGrid.style.opacity = '0.5';
+                setTimeout(() => {
+                    mainGrid.style.opacity = '1';
+                }, 400);
+            });
+        });
+
+        // Search Bar Glow
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('glow-blue');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('glow-blue');
+        });
+    </script>
+</body>
+
+</html>
